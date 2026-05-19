@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог товаров «Монетка»</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo" onclick="changeCategory('all')"><span>🪙</span> Монетка</a>
+            <!-- Кнопка входа для админа -->
+            <button class="nav-btn" id="toggle-admin-btn" onclick="checkAdminPassword()">Вход для админа</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Панель станет видимой только после ввода правильного пароля -->
+        <section id="admin-panel">
+            <div class="admin-header">
+                <h2>Режим Администратора 🔐</h2>
+                <div style="display: flex; gap: 1rem;">
+                    <button class="nav-btn" onclick="openProductModal()">➕ Добавить товар</button>
+                    <button class="nav-btn" style="background: #EF4444; color: white;" onclick="logoutAdmin()">Выйти</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="user-view">
+            <div class="categories-bar" id="categories-list"></div>
+            <div class="products-grid" id="products-container"></div>
+        </section>
+    </main>
+
+    <!-- Модалка товара -->
+    <div class="modal" id="product-modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('product-modal')">&times;</button>
+            <h3 id="modal-product-title" style="margin-bottom: 1rem;">Добавить товар</h3>
+            <form id="product-form" onsubmit="handleProductSubmit(event)">
+                <input type="hidden" id="prod-id">
+                
+                <div class="form-group">
+                    <label for="prod-title">Название товара</label>
+                    <input type="text" id="prod-title" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="prod-price">Цена (руб.)</label>
+                    <input type="number" id="prod-price" class="form-control" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="prod-category">Категория</label>
+                    <select id="prod-category" class="form-control" required>
+                        <option value="Электроника">Электроника</option>
+                        <option value="Одежда">Одежда</option>
+                        <option value="Дом">Дом</option>
+                        <option value="Детям">Детям</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="prod-status">Статус</label>
+                    <select id="prod-status" class="form-control" required>
+                        <option value="true">В наличии</option>
+                        <option value="false">Нет в наличии</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="prod-desc">Описание</label>
+                    <textarea id="prod-desc" class="form-control" rows="3" required></textarea>
+                </div>
+
+                <!-- ПОЛЕ ДЛЯ ЗАГРУЗКИ КАРТИНКИ ИЗ ГАЛЕРЕИ -->
+                <div class="form-group">
+                    <label for="prod-file">Выбрать изображение товара</label>
+                    <input type="file" id="prod-file" class="form-control" accept="image/*">
+                    <input type="hidden" id="prod-img-base64">
+                </div>
+
+                <button type="submit" class="nav-btn" style="width: 100%; padding: 0.75rem; margin-top: 0.5rem;">Сохранить товар</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Каталог «Монетка». Панель администратора защищена.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
